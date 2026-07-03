@@ -1,0 +1,39 @@
+{
+  "backend": "cosmos",
+  "dt": 0.5,
+  "horizon_s": 6.0,
+  "brake_threshold": 0.50,
+  "slow_threshold": 0.28,
+  "real": {
+    "predict": {
+      "repo_path": "/opt/cosmos-predict2.5",
+      "python_bin": "python",
+      "inference_script": "examples/inference.py",
+      "inference_type": "image2world",
+      "model_size": "2B",
+      "num_gpus": 1,
+      "output_dir": "outputs/cosmos",
+      "timeout_s": 1800
+    },
+    "reason": {
+      "base_url": "http://localhost:8000/v1",
+      "model": "nvidia/cosmos-reason",
+      "api_key_env": "NIM_API_KEY",
+      "max_frames": 8,
+      "timeout_s": 120
+    },
+    "neuroncap": {
+      "repo_path": "/opt/neuro-ncap",
+      "base_planner": "uniad",
+      "renderer_ckpt": "/opt/neuro-ncap/checkpoints/neurad-l.ckpt",
+      "scenario_set": "frontal",
+      "horizon_s": 6.0
+    },
+    "clip": {
+      "model": "ViT-B-32",
+      "pretrained": "laion2b_s34b_b79k",
+      "frames": 8,
+      "pass_threshold": 0.22
+    }
+  }
+}

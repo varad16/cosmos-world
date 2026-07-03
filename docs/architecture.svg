@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="480" viewBox="0 0 680 480" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="240" y="40" width="200" height="44" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.8"/>
+  <text x="340" y="67" text-anchor="middle" font-size="14" font-weight="500" fill="#2C2C2A">Dashcam frame + ego state</text>
+  <line x1="340" y1="84" x2="340" y2="110" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="210" y="110" width="240" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+  <text x="340" y="133" text-anchor="middle" font-size="14" font-weight="500" fill="#26215C">NeMo Agent Toolkit</text>
+  <text x="340" y="152" text-anchor="middle" font-size="12" fill="#534AB7">orchestrator over FastMCP</text>
+  <line x1="340" y1="166" x2="340" y2="200" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="210" y="200" width="240" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+  <text x="340" y="223" text-anchor="middle" font-size="14" font-weight="500" fill="#04342C">Cosmos Predict 2.5</text>
+  <text x="340" y="242" text-anchor="middle" font-size="12" fill="#0F6E56">imagine N counterfactual futures</text>
+  <line x1="340" y1="256" x2="340" y2="290" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="210" y="290" width="240" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+  <text x="340" y="313" text-anchor="middle" font-size="14" font-weight="500" fill="#412402">Cosmos Reason 2</text>
+  <text x="340" y="332" text-anchor="middle" font-size="12" fill="#854F0B">score risk · TTC · severity</text>
+  <line x1="340" y1="346" x2="340" y2="380" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="210" y="380" width="240" height="56" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.8"/>
+  <text x="340" y="403" text-anchor="middle" font-size="14" font-weight="500" fill="#2C2C2A">NeuroNCAP closed-loop</text>
+  <text x="340" y="422" text-anchor="middle" font-size="12" fill="#5F5E5A">execute action · render frame</text>
+
+  <path d="M450 408 L600 408 L600 62 L442 62" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="592" y="238" text-anchor="end" font-size="12" fill="#5F5E5A">next frame</text>
+</svg>

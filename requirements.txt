@@ -1,0 +1,6 @@
+# Core runtime has NO required dependencies (pure standard library).
+# Dev / optional extras only:
+pytest>=7.0          # tests
+# Optional integrations (install as needed, see pyproject.toml extras):
+# fastmcp>=2.0        # MCP server  -> pip install .[mcp]
+# nvidia-nat          # NeMo Agent Toolkit -> pip install .[nat]  (verify package name)

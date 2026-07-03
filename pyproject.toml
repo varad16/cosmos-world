@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cosmos-counterfactual-driving"
+version = "0.1.0"
+description = "Agentic counterfactual driving evaluator: world-model imagination + reasoning critic in a closed loop."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []   # core runs on the standard library
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+mcp = ["fastmcp>=2.0"]
+clip = ["open_clip_torch>=2.20", "torch>=2.1", "av>=11.0", "pillow>=10.0"]
+# NeMo Agent Toolkit. Verify the current distribution name on PyPI/NGC before installing.
+nat = ["nvidia-nat"]
+
+[project.scripts]
+cacd = "cacd.cli:main"
+
+[tool.setuptools]
+packages = ["cacd", "cacd.backends", "cacd.agent", "cacd.eval", "cacd.probes"]

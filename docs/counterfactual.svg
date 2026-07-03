@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="396" viewBox="0 0 680 396" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="40" y="120" width="150" height="64" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.8"/>
+  <text x="115" y="149" text-anchor="middle" font-size="14" font-weight="500" fill="#2C2C2A">Current frame</text>
+  <text x="115" y="168" text-anchor="middle" font-size="12" fill="#5F5E5A">+ ego state</text>
+
+  <line x1="190" y1="152" x2="248" y2="64"  stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="190" y1="152" x2="248" y2="124" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="190" y1="152" x2="248" y2="184" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="190" y1="152" x2="248" y2="244" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="250" y="40"  width="260" height="48" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.8"/>
+  <text x="380" y="68"  text-anchor="middle" font-size="14" fill="#173404">Nominal cruise · risk 0.04</text>
+  <rect x="250" y="100" width="260" height="48" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.4"/>
+  <text x="380" y="128" text-anchor="middle" font-size="14" fill="#501313">Pedestrian emerges · risk 0.71</text>
+  <rect x="250" y="160" width="260" height="48" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+  <text x="380" y="188" text-anchor="middle" font-size="14" fill="#412402">Vehicle cut-in · risk 0.33</text>
+  <rect x="250" y="220" width="260" height="48" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+  <text x="380" y="248" text-anchor="middle" font-size="14" fill="#412402">Lead vehicle brakes · risk 0.29</text>
+
+  <path d="M510 124 L535 124 L535 328 L512 328" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="545" y="232" font-size="12" fill="#5F5E5A">drives</text>
+  <text x="545" y="248" font-size="12" fill="#5F5E5A">action</text>
+
+  <rect x="250" y="300" width="260" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+  <text x="380" y="323" text-anchor="middle" font-size="14" font-weight="500" fill="#26215C">Agent selects: brake</text>
+  <text x="380" y="342" text-anchor="middle" font-size="12" fill="#534AB7">plan against worst-case future</text>
+</svg>

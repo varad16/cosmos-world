@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Cosmos counterfactual driving — imagined rollout</title>
+<style>
+  :root{ --bg:#faf9f5; --card:#fff; --line:#e7e5dd; --ink:#2c2c2a; --muted:#6b6a64; }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#1f1e1b; --card:#2a2925; --line:#3a3934; --ink:#ecebe4; --muted:#a3a299; }
+  }
+  body{ margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Segoe UI",Helvetica,Arial,sans-serif; line-height:1.5; }
+  .wrap{ max-width:720px; margin:0 auto; padding:28px 20px 48px; }
+  h1{ font-size:20px; font-weight:600; margin:0 0 4px; }
+  p.sub{ color:var(--muted); margin:0 0 20px; font-size:14px; }
+  .scene{ border:0.5px solid var(--line); border-radius:12px; overflow:hidden; background:#0e1116; }
+  .chip{ padding:6px 12px; border-radius:999px; border:0.5px solid var(--line);
+         background:transparent; font-size:13px; color:var(--muted); cursor:pointer; }
+  .chip[aria-pressed="true"]{ background:#e6f1fb; border-color:#378add; color:#0c447c; }
+  @media (prefers-color-scheme: dark){ .chip[aria-pressed="true"]{ background:#0c447c; border-color:#85b7eb; color:#e6f1fb; } }
+  .row{ display:flex; align-items:center; gap:12px; margin-top:14px; }
+  .card{ background:var(--card); border:0.5px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
+  button{ font:inherit; padding:7px 14px; border-radius:8px; border:0.5px solid var(--line);
+          background:var(--card); color:var(--ink); cursor:pointer; }
+  input[type=range]{ flex:1; }
+  .pill{ display:inline-block; font-size:14px; font-weight:600; padding:3px 12px; border-radius:999px; }
+  .lbl{ font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Imagined dashcam rollout</h1>
+  <p class="sub">The road scene is one dashcam frame. Everything layered on top — timestamp, emerging pedestrian, risk, action — is the future Cosmos Predict imagines and Reason 2 scores. Pick a scenario and scrub time, or press play.</p>
+
+  <div class="scene">
+    <svg width="100%" viewBox="0 0 680 330" style="display:block">
+      <rect x="0" y="0" width="680" height="152" fill="#9fc3e0"/>
+      <rect x="0" y="150" width="680" height="180" fill="#6f8d57"/>
+      <polygon points="132,330 548,330 356,150 324,150" fill="#44464b"/>
+      <line x1="340" y1="150" x2="150" y2="330" stroke="#d9d8cf" stroke-width="3" opacity="0.55"/>
+      <line x1="340" y1="150" x2="530" y2="330" stroke="#d9d8cf" stroke-width="3" opacity="0.55"/>
+      <polygon points="334,322 346,322 345,296 335,296" fill="#e9d35f"/>
+      <polygon points="336,278 344,278 343,256 337,256" fill="#e9d35f"/>
+      <polygon points="337,242 343,242 342,224 338,224" fill="#e9d35f"/>
+      <polygon points="338,212 342,212 341,196 339,196" fill="#e9d35f"/>
+      <polygon id="egoPath" points="326,330 354,330 345,186 335,186" fill="#1d9e75" opacity="0.26"/>
+      <g>
+        <rect x="430" y="198" width="80" height="48" rx="4" fill="#bd4538"/>
+        <rect x="430" y="184" width="34" height="20" rx="3" fill="#a23a2f"/>
+        <rect x="436" y="188" width="22" height="12" rx="2" fill="#8fb6d4"/>
+        <circle cx="450" cy="248" r="7" fill="#1c1c1f"/><circle cx="494" cy="248" r="7" fill="#1c1c1f"/>
+      </g>
+      <g id="ped" style="display:none"><g id="pedInner">
+        <circle cx="0" cy="-46" r="7" fill="#e7c49a"/>
+        <rect x="-7" y="-40" width="14" height="24" rx="4" fill="#e7a93a"/>
+        <rect x="-7" y="-16" width="6" height="16" fill="#34384a"/><rect x="1" y="-16" width="6" height="16" fill="#34384a"/>
+      </g></g>
+      <g id="cutin" style="display:none"><g id="cutinInner">
+        <rect x="-28" y="-17" width="56" height="32" rx="6" fill="#3a6ea5"/>
+        <rect x="-20" y="-13" width="40" height="11" rx="2" fill="#bfdcf0"/>
+      </g></g>
+      <g id="lead" style="display:none"><g id="leadInner">
+        <rect x="-30" y="-20" width="60" height="36" rx="6" fill="#45627f"/>
+        <rect x="-23" y="-16" width="46" height="11" rx="2" fill="#2a3a4a"/>
+        <rect id="brakeL" x="-28" y="0" width="13" height="9" rx="2" fill="#5a2420"/>
+        <rect id="brakeR" x="15" y="0" width="13" height="9" rx="2" fill="#5a2420"/>
+      </g></g>
+      <polygon points="92,330 588,330 520,318 160,318" fill="#191c21"/>
+      <rect x="14" y="14" width="244" height="26" rx="13" fill="#0c0f14" opacity="0.78"/>
+      <circle cx="30" cy="27" r="4" fill="#e24b4a"/>
+      <text x="42" y="31" fill="#e6e6e0" font-size="12" font-family="Segoe UI,Helvetica,Arial">Cosmos Predict 2.5 · imagined <tspan id="tStamp">+0.0s</tspan></text>
+    </svg>
+  </div>
+
+  <div class="row" style="flex-wrap:wrap;gap:8px">
+    <button class="chip" data-sc="nominal" aria-pressed="false">Nominal</button>
+    <button class="chip" data-sc="pedestrian" aria-pressed="true">Pedestrian emerges</button>
+    <button class="chip" data-sc="cutin" aria-pressed="false">Vehicle cut-in</button>
+    <button class="chip" data-sc="lead" aria-pressed="false">Lead brakes</button>
+  </div>
+
+  <div class="row">
+    <button id="play" style="min-width:84px">▶ Play</button>
+    <input type="range" id="t" min="0" max="100" step="1" value="0"/>
+    <span id="tLabel" class="lbl" style="min-width:48px;text-align:right">+0.0s</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="lbl" style="margin-bottom:8px">Cosmos Reason 2 risk</div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="flex:1;height:8px;border-radius:4px;background:var(--bg);overflow:hidden">
+          <div id="riskFill" style="height:100%;width:4%;background:#1d9e75;border-radius:4px"></div>
+        </div>
+        <span id="riskVal" style="font-size:15px;font-weight:600;min-width:34px;text-align:right">0.04</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="lbl" style="margin-bottom:6px">Agent action</div>
+      <span id="action" class="pill" style="background:#eaf3de;color:#3b6d11">Maintain</span>
+      <div id="reason" class="lbl" style="margin-top:8px">No imminent hazard in predicted future.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var scenario='pedestrian', raf=null, playing=false;
+  var $=function(id){return document.getElementById(id);};
+  var t=$('t'), ped=$('ped'), pedI=$('pedInner'), cutin=$('cutin'), cutI=$('cutinInner');
+  var lead=$('lead'), leadI=$('leadInner'), brakeL=$('brakeL'), brakeR=$('brakeR');
+  var egoPath=$('egoPath'), riskFill=$('riskFill'), riskVal=$('riskVal');
+  var action=$('action'), reason=$('reason'), tLabel=$('tLabel'), tStamp=$('tStamp');
+
+  function setScenario(s){ scenario=s;
+    document.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed', c.dataset.sc===s?'true':'false');});
+    update(); }
+  document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){stop();setScenario(c.dataset.sc);});});
+
+  function update(){
+    var p=t.value/100, stamp='+'+(p*3).toFixed(1)+'s';
+    tLabel.textContent=stamp; tStamp.textContent=stamp;
+    ped.style.display='none'; cutin.style.display='none'; lead.style.display='none';
+    var risk=0.04;
+    if(scenario==='pedestrian'){ ped.style.display='block';
+      var e=Math.max(0,(p-0.15)/0.85);
+      pedI.setAttribute('transform','translate('+(470-128*e).toFixed(1)+','+(232+72*e).toFixed(1)+') scale('+(0.8+0.85*e).toFixed(3)+')');
+      ped.style.opacity=p<0.13?0:1; risk=0.04+0.82*e;
+    } else if(scenario==='cutin'){ cutin.style.display='block';
+      var e2=Math.max(0,(p-0.1)/0.9);
+      cutI.setAttribute('transform','translate('+(472-112*e2).toFixed(1)+','+(210+44*e2).toFixed(1)+') scale('+(0.8+0.55*e2).toFixed(3)+')');
+      risk=0.05+0.48*e2;
+    } else if(scenario==='lead'){ lead.style.display='block';
+      leadI.setAttribute('transform','translate(340,'+(222+40*p).toFixed(1)+') scale('+(0.9+0.5*p).toFixed(3)+')');
+      var on=p>0.18; brakeL.setAttribute('fill',on?'#ff3a2e':'#5a2420'); brakeR.setAttribute('fill',on?'#ff3a2e':'#5a2420');
+      risk=0.05+0.46*p;
+    }
+    risk=Math.max(0,Math.min(0.95,risk));
+    riskVal.textContent=risk.toFixed(2); riskFill.style.width=(risk*100).toFixed(0)+'%';
+    var col=risk>=0.5?'#e24b4a':(risk>=0.28?'#ba7517':'#1d9e75');
+    riskFill.style.background=col; egoPath.setAttribute('fill',col);
+    var act,bg,fg,why;
+    if(risk>=0.5){ act='Brake'; bg='#fcebeb'; fg='#a32d2d';
+      why=scenario==='pedestrian'?'Pedestrian entering lane from behind parked truck.'
+        :scenario==='cutin'?'Adjacent vehicle merging into ego lane.'
+        :scenario==='lead'?'Lead vehicle decelerating — gap closing fast.':'Predicted hazard ahead.';
+    } else if(risk>=0.28){ act='Slow'; bg='#faeeda'; fg='#854f0b'; why='Hazard developing in predicted future.';
+    } else { act='Maintain'; bg='#eaf3de'; fg='#3b6d11'; why='No imminent hazard in predicted future.'; }
+    action.textContent=act; action.style.background=bg; action.style.color=fg; reason.textContent=why;
+  }
+  t.addEventListener('input',function(){stop();update();});
+  function stop(){ if(raf){cancelAnimationFrame(raf);raf=null;} playing=false; $('play').textContent='▶ Play'; }
+  $('play').addEventListener('click',function(){
+    if(playing){stop();return;}
+    if(t.value>=100)t.value=0; playing=true; $('play').textContent='⏸ Pause';
+    var start=performance.now()-(t.value/100)*2800;
+    function step(now){ if(!playing)return;
+      var frac=Math.min(1,(now-start)/2800); t.value=(frac*100).toFixed(0); update();
+      if(frac<1){raf=requestAnimationFrame(step);} else {stop();} }
+    raf=requestAnimationFrame(step);
+  });
+  update();
+})();
+</script>
+</body>
+</html>
