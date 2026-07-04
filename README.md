@@ -45,10 +45,22 @@ python -m cacd.cli eval --out results.json
 # Phase 3 closed-loop run with NeuroNCAP-style score (mock backend, CPU)
 python -m cacd.cli closed-loop --out closed_loop_results.json
 
+# log full reasoning traces to traces/<scenario>.jsonl
+python -m cacd.cli eval --out results.json --log
+
+# render the comparison chart (needs matplotlib, else writes an SVG fallback)
+python scripts/plot_results.py --in results.json --out docs/results.png
+
 # run the tests
 pip install pytest
 python -m pytest -q
 ```
+
+![results](docs/results.png)
+
+*Counterfactual agent vs reactive baseline across 5 safety-critical scenarios
+(mock backend). Scenarios are defined in [`examples/scenarios.json`](examples/scenarios.json)
+and loaded at runtime, so new cases can be added without code changes.*
 
 ### What `demo` shows
 
@@ -131,6 +143,8 @@ cacd/
   types.py             dataclasses (Frame, Future, RiskScore, Action, ...)
   config.py            thresholds + sim params
   realconfig.py        typed config for the real (Cosmos/Reason/NeuroNCAP/CLIP) backends
+  scenarios.py         scenario loader (examples/scenarios.json, with fallbacks)
+  logging.py           reasoning-trace logger -> traces/<scenario>.jsonl
   backends/
     base.py            Imaginer / Critic / Simulator interfaces
     mock.py            CPU backend — runs the whole loop, no deps
@@ -154,7 +168,8 @@ docs/                  architecture + counterfactual SVGs, interactive demo, pha
 scripts/
   run_demo.py          one-liner demo over all scenarios
   phase3_smoke.py      real-stack readiness checklist
-tests/                 13 tests (policy, backends, end-to-end loop, phase 3)
+  plot_results.py      render results.json -> docs/results.png (SVG fallback)
+tests/                 20 tests (policy, backends, loop, phase 3, scenarios, logging)
 ```
 
 ## Where to run it
