@@ -15,6 +15,7 @@ from .backends import build_backends, SCENARIOS, COUNTERFACTUALS
 from .agent import Tools, CounterfactualAgent
 from .eval import run_all, write_results, run_closed_loop
 from .eval.closed_loop import write as write_closed
+from .logging import log_episode, count_traces
 
 
 def _fmt_action(kind: str) -> str:
@@ -41,7 +42,11 @@ def cmd_demo(args):
             print(f"            reason: {worst.risk.rationale}")
     print("-" * 72)
     verdict = "COLLISION" if ep.collision else "avoided"
-    print(f"result: {verdict}   ttc_violation_steps={ep.ttc_violation_steps}   min_ttc={ep.min_ttc}\n")
+    print(f"result: {verdict}   ttc_violation_steps={ep.ttc_violation_steps}   min_ttc={ep.min_ttc}")
+    if args.log:
+        path = log_episode(ep)
+        print(f"logged reasoning trace -> {path}  ({count_traces()} total step-records)")
+    print()
 
 
 def cmd_eval(args):
@@ -63,7 +68,22 @@ def cmd_eval(args):
     if args.out:
         write_results(report, args.out)
         print(f"\nwrote {args.out}")
+    if getattr(args, "log", False):
+        _log_all_episodes(cfg)
+        print(f"logged reasoning traces to traces/  ({count_traces()} total step-records)")
     print()
+
+
+def _log_all_episodes(cfg):
+    """Re-run each scenario for both agents and append their traces to traces/."""
+    from .agent import CounterfactualAgent, ReactiveBaselineAgent
+    imaginer, critic, simulator = build_backends(cfg)
+    tools = Tools(imaginer, critic, simulator)
+    cf_agent = CounterfactualAgent(tools, cfg)
+    bl_agent = ReactiveBaselineAgent(tools, cfg)
+    for sc in SCENARIOS:
+        log_episode(cf_agent.run_episode(sc))
+        log_episode(bl_agent.run_episode(sc))
 
 
 def cmd_closed_loop(args):
@@ -99,11 +119,13 @@ def main():
 
     d = sub.add_parser("demo", help="run one episode and print the reasoning trace")
     d.add_argument("--scenario", default="pedestrian", choices=list(SCENARIOS.keys()))
+    d.add_argument("--log", action="store_true", help="append the reasoning trace to traces/<scenario>.jsonl")
     _add_config(d)
     d.set_defaults(func=cmd_demo)
 
     e = sub.add_parser("eval", help="run all scenarios for both agents")
     e.add_argument("--out", default=None, help="write results JSON here")
+    e.add_argument("--log", action="store_true", help="log every episode's reasoning trace to traces/")
     _add_config(e)
     e.set_defaults(func=cmd_eval)
 
