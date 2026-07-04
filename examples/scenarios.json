@@ -1,7 +1,8 @@
 {
-  "_comment": "Reference copy of the built-in scenarios (see cacd/backends/mock.py).",
+  "_comment": "Scenario configs loaded by cacd/scenarios.py. Keys starting with '_' are ignored. Omitted scenarios fall back to built-in defaults.",
   "nominal":    {"v0": 12.0, "d0": 40.0, "hazard": null},
   "pedestrian": {"v0": 12.0, "d0": 26.0, "hazard": {"kind": "pedestrian", "cf": "pedestrian_emerges",   "enter_t": 2.5, "reveal_t": 2.1}},
   "cut_in":     {"v0": 14.0, "d0": 34.0, "hazard": {"kind": "vehicle",    "cf": "vehicle_cut_in",        "enter_t": 2.2, "reveal_t": 1.7}},
-  "lead_brake": {"v0": 13.0, "d0": 24.0, "hazard": {"kind": "vehicle",    "cf": "lead_vehicle_brakes",   "enter_t": 1.8, "reveal_t": 1.4}}
+  "lead_brake": {"v0": 13.0, "d0": 24.0, "hazard": {"kind": "vehicle",    "cf": "lead_vehicle_brakes",   "enter_t": 1.8, "reveal_t": 1.4}},
+  "occluded_cyclist": {"v0": 13.0, "d0": 28.0, "hazard": {"kind": "cyclist", "cf": "cyclist_emerges", "enter_t": 2.4, "reveal_t": 2.1}}
 }

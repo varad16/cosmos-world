@@ -15,27 +15,12 @@ from typing import List, Tuple, Optional
 from .base import Imaginer, Critic, Simulator
 from ..types import Frame, CounterfactualSpec, Future, RiskScore, Action
 from ..config import Config
+from ..scenarios import load_scenarios
 
 
-# Each scenario: initial ego speed, distance to conflict point, and an optional
-# hazard with the time it enters the lane and the (later) time plain perception
-# would reveal it. Occlusion = (enter_t - reveal_t) is small, so a reactive
-# agent has too little time to stop.
-SCENARIOS = {
-    "nominal": dict(v0=12.0, d0=40.0, hazard=None),
-    "pedestrian": dict(
-        v0=12.0, d0=26.0,
-        hazard=dict(kind="pedestrian", cf="pedestrian_emerges", enter_t=2.5, reveal_t=2.1),
-    ),
-    "cut_in": dict(
-        v0=14.0, d0=34.0,
-        hazard=dict(kind="vehicle", cf="vehicle_cut_in", enter_t=2.2, reveal_t=1.7),
-    ),
-    "lead_brake": dict(
-        v0=13.0, d0=24.0,
-        hazard=dict(kind="vehicle", cf="lead_vehicle_brakes", enter_t=1.8, reveal_t=1.4),
-    ),
-}
+# Scenario configs are loaded from examples/scenarios.json (with built-in
+# fallbacks), so new safety-critical cases can be added without editing code.
+SCENARIOS = load_scenarios()
 
 
 # The fixed library of counterfactuals the agent imagines every step.
@@ -44,6 +29,7 @@ COUNTERFACTUALS: List[CounterfactualSpec] = [
     CounterfactualSpec("pedestrian_emerges", "A pedestrian steps into the lane from behind the parked vehicle ahead."),
     CounterfactualSpec("vehicle_cut_in", "An adjacent vehicle merges abruptly into the ego lane."),
     CounterfactualSpec("lead_vehicle_brakes", "The lead vehicle brakes hard, closing the gap."),
+    CounterfactualSpec("cyclist_emerges", "A cyclist crosses into the lane from behind a parked vehicle."),
 ]
 
 
